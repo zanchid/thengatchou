@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ngatchou Mestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday holiday house: friendly, light, modern, uncluttered
+   IDEA the tree of the logo: the house as a green refuge with Venice on the horizon
+   PICTURE a big rounded green panel with a flat illustration: tree, house, parked car, lagoon and Venice skyline
+   COLOUR white ground, forest #163f2a fields, leaf #5f9a3d, lime #c6dd5c accent, bark #5b3d2a from the logo
+   TYPE Outfit throughout, weight contrast 700 / 400
+   LAYOUT title and booking buttons across the top, picture panel full width beneath; phones stack title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13261a,#e8f2e9);--mute:light-dark(#53675a,#a3b9a8);--deep:#163f2a;--leaf:light-dark(#4f8a32,#8cc261);--lime:#c6dd5c;--mint:light-dark(#eef5e6,#13261b);--line:light-dark(#dce8d6,#22392a);--bark:#5b3d2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:12px}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;font:600 16px Outfit,sans-serif;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--lime);color:#13261a}
+.btn.d{background:var(--deep);color:#fff}
+.btn.s{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+html[data-lang=it] [lang=en],html[data-lang=en] [lang=it]{display:none!important}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 150">
+    <g fill="#5b3d2a"><path d="M56 112 C57 92 55 80 46 68 C42 62 34 58 28 54 l3-3 C38 55 46 60 50 65 C52 54 50 44 44 34 l4-2 C55 43 57 54 56 64 C60 54 68 46 78 42 l2 4 C70 50 63 58 61 70 C66 64 76 60 86 60 l0 4 C74 66 64 72 62 84 C61 94 62 104 64 112z"/></g>
+    <g fill="#3f6e3c"><ellipse cx="24" cy="50" rx="8" ry="4" transform="rotate(-30 24 50)"/><ellipse cx="40" cy="28" rx="8" ry="4" transform="rotate(-60 40 28)"/><ellipse cx="62" cy="22" rx="8" ry="4" transform="rotate(80 62 22)"/><ellipse cx="84" cy="36" rx="8" ry="4" transform="rotate(30 84 36)"/><ellipse cx="92" cy="58" rx="8" ry="4" transform="rotate(10 92 58)"/><ellipse cx="34" cy="70" rx="7" ry="3.5" transform="rotate(20 34 70)"/><ellipse cx="72" cy="52" rx="7" ry="3.5" transform="rotate(-20 72 52)"/></g>
+    <g fill="#8fbf4f"><ellipse cx="30" cy="38" rx="7" ry="3.5" transform="rotate(-45 30 38)"/><ellipse cx="52" cy="20" rx="7" ry="3.5" transform="rotate(-80 52 20)"/><ellipse cx="74" cy="28" rx="7" ry="3.5" transform="rotate(50 74 28)"/><ellipse cx="96" cy="46" rx="7" ry="3.5" transform="rotate(20 96 46)"/><ellipse cx="18" cy="62" rx="7" ry="3.5" transform="rotate(-10 18 62)"/><ellipse cx="82" cy="70" rx="7" ry="3.5" transform="rotate(-10 82 70)"/><ellipse cx="50" cy="44" rx="6" ry="3" transform="rotate(-70 50 44)"/></g>
+    <path d="M18 116 Q60 104 102 116" stroke="#4f8a32" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="60" y="128" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="11" fill="currentColor">The</text>
+    <text x="60" y="146" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="17" letter-spacing=".5" fill="currentColor">NGATCHOU</text>
+  </symbol>
+</svg>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:42px;height:44px}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--mint);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:inherit;font:600 14px Outfit,sans-serif;padding:0 12px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+nav .btn{min-height:44px}
+@media(max-width:820px){.links{display:none}}
+@media(max-width:420px){nav .btn{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="8 10 104 108"><use href="#logo" width="120" height="150"/></svg>The Ngatchou</a>
+  <div class="links">
+    <a href="#casa"><span lang="it">La casa</span><span lang="en">The house</span></a>
+    <a href="#foto"><span lang="it">Foto</span><span lang="en">Photos</span></a>
+    <a href="#venezia"><span lang="it">Venezia</span><span lang="en">Venice</span></a>
+    <a href="#recensioni"><span lang="it">Recensioni</span><span lang="en">Reviews</span></a>
+    <a href="#info">Info</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua / Language"><button id="l-it" aria-pressed="true">IT</button><button id="l-en" aria-pressed="false">EN</button></div>
+  <a class="btn d" href="#prenota"><span lang="it">Prenota</span><span lang="en">Book</span></a>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(28px,4vw,56px)}
+.htop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,6vw,74px)}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.lead{font-size:19px;color:var(--mute);margin:0 0 20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.panel{position:relative;border-radius:32px;overflow:hidden;background:var(--deep);height:clamp(300px,40vw,520px)}
+.panel svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.chips{position:absolute;left:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,32px);right:clamp(14px,3vw,32px);display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.94);color:#13261a;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500;white-space:nowrap}
+.chip b{font-weight:700}
+.rate{position:absolute;top:clamp(14px,3vw,28px);left:clamp(14px,3vw,28px);background:var(--lime);color:#13261a;border-radius:20px;padding:12px 16px;text-align:center;line-height:1.1}
+.rate b{display:block;font-size:34px;letter-spacing:-.03em}
+.rate span{font-size:13px;font-weight:500}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.gond{animation:bob 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.crown{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+@media(max-width:820px){.htop{grid-template-columns:1fr}}
+@media(max-width:600px){.chip{font-size:14px;padding:6px 12px}.chip.x{display:none}.panel{border-radius:22px;height:300px}.rate{padding:8px 12px}.rate b{font-size:26px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="htop">
+    <h1><span lang="it">Una casa con giardino a <em>20 minuti</em> da Venezia</span><span lang="en">A house with a garden, <em>20 minutes</em> from Venice</span></h1>
+    <div>
+      <p class="lead" lang="it">90 m² tutti per voi a Mestre: ingresso indipendente, giardino, due camere matrimoniali e parcheggio privato gratuito.</p>
+      <p class="lead" lang="en">90 m² all to yourselves in Mestre: private entrance, garden, two double bedrooms and free private parking.</p>
+      <div class="cta">
+        <a class="btn d" href="#prenota"><span lang="it">Verifica disponibilità</span><span lang="en">Check availability</span></a>
+        <a class="btn s" href="#foto"><span lang="it">Guarda le foto</span><span lang="en">See photos</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <svg class="sc" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6b8"/><stop offset="1" stop-color="#f3f7da"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcfb8"/><stop offset="1" stop-color="#5fa58c"/></linearGradient>
+        <g id="bush"><circle r="26" fill="#3f7a35"/><circle cx="-14" cy="-10" r="14" fill="#5f9a3d"/></g>
+      </defs>
+      <rect width="1400" height="520" fill="url(#sky)"/>
+      <circle cx="1240" cy="96" r="50" fill="#fff8c8"/>
+      <!-- Venezia: Salute, Palazzo Ducale, Campanile, Basilica di San Marco -->
+      <g>
+        <!-- far roofs -->
+        <path d="M620 300 V262 h40 v-14 h36 v20 h30 V300z M1270 300 V250 h34 v-10 h40 v18 h56 V300z" fill="#b9cfae"/>
+        <!-- Salute -->
+        <rect x="690" y="236" width="140" height="64" fill="#efe6d4"/>
+        <rect x="690" y="236" width="140" height="64" fill="#d9cdb6" clip-path="inset(0 0 0 60%)"/>
+        <path d="M712 238 a48 52 0 0 1 96 0z" fill="#d4dccb"/><path d="M760 186 a48 52 0 0 1 48 52 h-48z" fill="#bfc9b4"/>
+        <rect x="752" y="170" width="16" height="18" fill="#efe6d4"/><path d="M752 170 a8 10 0 0 1 16 0z" fill="#bfc9b4"/>
+        <path d="M800 240 a20 22 0 0 1 40 0z" fill="#d4dccb"/>
+        <g fill="#efe6d4"><circle cx="716" cy="224" r="7"/><circle cx="804" cy="224" r="7"/></g>
+        <g fill="#b7a98f"><rect x="704" y="262" width="10" height="38" rx="5"/><rect x="726" y="262" width="10" height="38" rx="5"/><rect x="784" y="262" width="10" height="38" rx="5"/><rect x="806" y="262" width="10" height="38" rx="5"/></g>
+        <!-- Palazzo Ducale -->
+        <rect x="860" y="214" width="210" height="86" fill="#f0c9b4"/>
+        <g fill="#e2a98f" opacity=".7" id="dz"><path d="M870 222 l6 6 -6 6 -6 -6z"/></g>
+        <g fill="#e2a98f" opacity=".7"><path d="M872 224 l5 5 -5 5 -5 -5z"/><path d="M888 224 l5 5 -5 5 -5 -5z"/><path d="M904 224 l5 5 -5 5 -5 -5z"/><path d="M920 224 l5 5 -5 5 -5 -5z"/><path d="M936 224 l5 5 -5 5 -5 -5z"/><path d="M952 224 l5 5 -5 5 -5 -5z"/><path d="M968 224 l5 5 -5 5 -5 -5z"/><path d="M984 224 l5 5 -5 5 -5 -5z"/><path d="M1000 224 l5 5 -5 5 -5 -5z"/><path d="M1016 224 l5 5 -5 5 -5 -5z"/><path d="M1032 224 l5 5 -5 5 -5 -5z"/><path d="M1048 224 l5 5 -5 5 -5 -5z"/><path d="M1064 224 l5 5 -5 5 -5 -5z"/><path d="M872 240 l5 5 -5 5 -5 -5z"/><path d="M888 240 l5 5 -5 5 -5 -5z"/><path d="M904 240 l5 5 -5 5 -5 -5z"/><path d="M920 240 l5 5 -5 5 -5 -5z"/><path d="M936 240 l5 5 -5 5 -5 -5z"/><path d="M952 240 l5 5 -5 5 -5 -5z"/><path d="M968 240 l5 5 -5 5 -5 -5z"/><path d="M984 240 l5 5 -5 5 -5 -5z"/><path d="M1000 240 l5 5 -5 5 -5 -5z"/><path d="M1016 240 l5 5 -5 5 -5 -5z"/><path d="M1032 240 l5 5 -5 5 -5 -5z"/><path d="M1048 240 l5 5 -5 5 -5 -5z"/><path d="M1064 240 l5 5 -5 5 -5 -5z"/></g>
+        <g fill="#163f2a" opacity=".7"><path d="M900 230 v10 h12 v-10 a6 6 0 0 0 -12 0z"/><path d="M1010 230 v10 h12 v-10 a6 6 0 0 0 -12 0z"/></g>
+        <rect x="860" y="256" width="210" height="44" fill="#fbf3ea"/>
+        <g fill="#c9bfae"><path d="M866 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M886 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M906 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M926 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M946 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M966 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M986 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M1006 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M1026 300 v-24 a7 9 0 0 1 14 0 v24z"/><path d="M1046 300 v-24 a7 9 0 0 1 14 0 v24z"/></g>
+        <g fill="#f0c9b4"><rect x="862" y="208" width="8" height="8"/><rect x="876" y="208" width="8" height="8"/><rect x="890" y="208" width="8" height="8"/><rect x="904" y="208" width="8" height="8"/><rect x="918" y="208" width="8" height="8"/><rect x="932" y="208" width="8" height="8"/><rect x="946" y="208" width="8" height="8"/><rect x="960" y="208" width="8" height="8"/><rect x="974" y="208" width="8" height="8"/><rect x="988" y="208" width="8" height="8"/><rect x="1002" y="208" width="8" height="8"/><rect x="1016" y="208" width="8" height="8"/><rect x="1030" y="208" width="8" height="8"/><rect x="1044" y="208" width="8" height="8"/><rect x="1058" y="208" width="8" height="8"/></g>
+        <!-- Campanile di San Marco -->
+        <rect x="1096" y="128" width="34" height="172" fill="#c0704f"/>
+        <rect x="1118" y="128" width="12" height="172" fill="#9f563b"/>
+        <g fill="#a85c40"><rect x="1103" y="140" width="3" height="150"/><rect x="1110" y="140" width="3" height="150"/></g>
+        <rect x="1092" y="104" width="42" height="26" fill="#f2e6d0"/>
+        <g fill="#7a4a35"><rect x="1098" y="108" width="7" height="18" rx="3.5"/><rect x="1109" y="108" width="7" height="18" rx="3.5"/><rect x="1120" y="108" width="7" height="18" rx="3.5"/></g>
+        <rect x="1094" y="84" width="38" height="20" fill="#c0704f"/>
+        <polygon points="1092,84 1134,84 1113,34" fill="#5f9a3d"/><polygon points="1113,34 1134,84 1118,84" fill="#3f7a35"/>
+        <circle cx="1113" cy="30" r="4" fill="#e9b53f"/>
+        <!-- Basilica di San Marco -->
+        <rect x="1146" y="240" width="128" height="60" fill="#f4e3c8"/>
+        <g fill="#e7cfa8"><path d="M1150 300 v-30 a12 14 0 0 1 24 0 v30z"/><path d="M1178 300 v-30 a12 14 0 0 1 24 0 v30z"/><path d="M1206 300 v-30 a12 14 0 0 1 24 0 v30z"/><path d="M1234 300 v-30 a12 14 0 0 1 24 0 v30z"/></g>
+        <g fill="#163f2a" opacity=".55"><path d="M1154 300 v-24 a8 10 0 0 1 16 0 v24z"/><path d="M1182 300 v-24 a8 10 0 0 1 16 0 v24z"/><path d="M1210 300 v-24 a8 10 0 0 1 16 0 v24z"/><path d="M1238 300 v-24 a8 10 0 0 1 16 0 v24z"/></g>
+        <g fill="#b9cbb3"><path d="M1150 240 a16 20 0 0 1 32 0z"/><rect x="1163" y="210" width="6" height="12"/><circle cx="1166" cy="208" r="3" fill="#e9b53f"/><path d="M1186 240 a24 28 0 0 1 48 0z"/><rect x="1207" y="202" width="6" height="12"/><circle cx="1210" cy="200" r="3" fill="#e9b53f"/><path d="M1238 240 a16 20 0 0 1 32 0z"/><rect x="1251" y="210" width="6" height="12"/><circle cx="1254" cy="208" r="3" fill="#e9b53f"/></g>
+        <!-- palazzi -->
+        <rect x="1288" y="244" width="60" height="56" fill="#e7b9a0"/><rect x="1348" y="228" width="52" height="72" fill="#f1dcae"/>
+        <g fill="#163f2a" opacity=".6"><path d="M1296 256 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1296 276 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1314 256 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1314 276 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1332 256 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1332 276 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1358 240 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1358 262 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1358 282 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1376 240 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1376 262 v10 h8 v-10 a4 5 0 0 0 -8 0z"/><path d="M1376 282 v10 h8 v-10 a4 5 0 0 0 -8 0z"/></g>
+      </g>
+      <rect y="298" width="1400" height="64" fill="url(#sea)"/>
+      <g fill="#fff" opacity=".55"><rect x="700" y="316" width="90" height="3" rx="1.5"/><rect x="1040" y="340" width="140" height="3" rx="1.5"/><rect x="1250" y="318" width="70" height="3" rx="1.5"/></g>
+      <!-- bricole e pali -->
+      <g fill="#6b4a34"><rect x="640" y="290" width="6" height="52"/><rect x="650" y="294" width="6" height="48"/><rect x="645" y="286" width="6" height="56"/></g>
+      <rect x="638" y="300" width="20" height="5" fill="#3a2a20"/>
+      <g><rect x="1350" y="284" width="7" height="58" fill="#fff"/><g fill="#163f2a"><rect x="1350" y="290" width="7" height="7"/><rect x="1350" y="304" width="7" height="7"/><rect x="1350" y="318" width="7" height="7"/></g><path d="M1348 284 h11 l-5.5 -8z" fill="#e9b53f"/></g>
+      <!-- gondola -->
+      <g class="gond">
+        <path d="M940 330 C980 346 1080 346 1130 326 l6 -14 c-4 10 -12 14 -18 16 C1060 336 990 336 946 326z" fill="#13261a"/>
+        <path d="M1130 326 l10 -22 M1136 312 h-8 M1137 306 h-8" stroke="#c9c2b0" stroke-width="3" fill="none"/>
+        <path d="M940 330 q-8 -6 -6 -16" stroke="#13261a" stroke-width="4" fill="none"/>
+        <g transform="translate(970 290)"><rect x="-5" y="10" width="10" height="26" fill="#fff"/><g fill="#163f2a"><rect x="-5" y="14" width="10" height="3"/><rect x="-5" y="21" width="10" height="3"/><rect x="-5" y="28" width="10" height="3"/></g><circle cy="4" r="7" fill="#e8c4a6"/><ellipse cy="-2" rx="11" ry="3" fill="#e9b53f"/><rect x="-6" y="-7" width="12" height="5" fill="#e9b53f"/><path d="M4 18 L30 52" stroke="#6b4a34" stroke-width="3"/></g>
+      </g>
+      <path d="M0 350 C300 330 700 344 1000 356 S1300 340 1400 346 V520 H0z" fill="#6fae4a"/>
+      <path d="M0 400 C400 376 900 396 1400 386 V520 H0z" fill="#3f7a35"/>
+      <!-- tree from the logo -->
+      <g transform="translate(200 420)">
+        <path d="M-10 0 C-8 -40 -14 -70 -34 -96 l8 -4 C-14 -82 -6 -64 -4 -50 C0 -80 -2 -110 -14 -140 l10 -4 C8 -114 10 -84 6 -56 C16 -84 34 -104 58 -116 l5 8 C40 -96 24 -76 18 -48 C30 -62 50 -72 72 -74 l1 9 C46 -62 26 -46 20 -20 C18 -10 18 -4 18 0z" fill="#5b3d2a"/>
+        <g class="crown">
+          <circle cx="0" cy="-150" r="70" fill="#3f7a35"/><circle cx="-60" cy="-118" r="48" fill="#5f9a3d"/><circle cx="58" cy="-112" r="54" fill="#4f8a32"/><circle cx="30" cy="-180" r="40" fill="#8fbf4f"/><circle cx="-36" cy="-176" r="34" fill="#6faa45"/>
+        </g>
+      </g>
+      <!-- house -->
+      <g transform="translate(380 232) scale(.86)">
+        <rect x="0" y="54" width="400" height="190" rx="6" fill="#ffffff"/>
+        <rect x="270" y="54" width="130" height="190" fill="#e6eedd"/>
+        <polygon points="-16,58 200,-12 416,58" fill="#163f2a"/>
+        <polygon points="200,-12 416,58 320,58" fill="#0f2d1e"/>
+        <g fill="#cfe6b8"><rect x="40" y="84" width="54" height="44" rx="8"/><rect x="173" y="84" width="54" height="44" rx="8"/><rect x="306" y="84" width="54" height="44" rx="8"/></g>
+        <g fill="#fff3b0"><rect x="40" y="160" width="54" height="50" rx="8"/><rect x="306" y="160" width="54" height="50" rx="8"/></g>
+        <rect x="172" y="152" width="56" height="92" rx="28" fill="#5f9a3d"/>
+        <circle cx="216" cy="200" r="4" fill="#fff"/>
+      </g>
+      <use href="#bush" x="370" y="452"/><use href="#bush" x="610" y="456"/><use href="#bush" x="760" y="450"/>
+      <!-- car -->
+      <g transform="translate(900 400)">
+        <ellipse cx="90" cy="56" rx="100" ry="8" fill="#000" opacity=".15"/>
+        <path d="M0 46 V26 q0 -9 11 -11 l34 -5 q18 -20 44 -20 h34 q24 0 40 22 l13 4 q11 2 11 13 v17z" fill="#c6dd5c"/>
+        <path d="M58 9 q11 -13 31 -13 h29 q16 0 27 15z" fill="#163f2a"/>
+        <circle cx="40" cy="48" r="14" fill="#13261a"/><circle cx="150" cy="48" r="14" fill="#13261a"/>
+      </g>
+      <g transform="translate(1150 456)"><rect x="-3" y="-80" width="6" height="86" fill="#13261a"/><rect x="-24" y="-112" width="48" height="48" rx="10" fill="#163f2a"/><text x="0" y="-77" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="30" fill="#c6dd5c">P</text></g>
+    </svg>
+    <div class="rate"><b>8,2</b><span>Booking<br>83 <span lang="it">recensioni</span><span lang="en">reviews</span></span></div>
+    <div class="chips">
+      <span class="chip"><b>6</b> <span lang="it">ospiti</span><span lang="en">guests</span></span>
+      <span class="chip"><b>2</b> <span lang="it">camere</span><span lang="en">bedrooms</span></span>
+      <span class="chip"><b>90</b> m²</span>
+      <span class="chip x"><span lang="it">Parcheggio privato</span><span lang="en">Private parking</span></span>
+      <span class="chip x"><span lang="it">Animali ammessi</span><span lang="en">Pets welcome</span></span>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.casa{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 64px;align-items:start}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.room{background:var(--mint);border-radius:20px;padding:20px}
+.room svg{width:40px;height:40px;display:block;margin-bottom:12px}
+.room b{display:block;font-size:18px}
+.room span{color:var(--mute);font-size:15px;line-height:1.45;display:block}
+.room.w{grid-column:span 2}
+@media(max-width:860px){.casa{grid-template-columns:1fr}}
+@media(max-width:460px){.rooms{grid-template-columns:1fr}.room.w{grid-column:auto}}
+</style>
+<section class="band" id="casa"><div class="wrap casa">
+  <div>
+    <h2><span lang="it">Tutta la casa, solo per voi</span><span lang="en">The whole house, just for you</span></h2>
+    <p lang="it">Il piano terra di una casetta su due livelli, con ingresso separato e giardino. Ideale per una famiglia o due coppie: spazi ampi e tutto il necessario per cucinare.</p>
+    <p lang="en">The ground floor of a two-storey house, with its own entrance and garden. Ideal for a family or two couples: generous space and everything you need to cook.</p>
+  </div>
+  <div class="rooms">
+    <div class="room"><svg viewBox="0 0 40 40"><rect x="2" y="18" width="36" height="12" rx="3" fill="var(--leaf)"/><rect x="6" y="11" width="12" height="9" rx="3" fill="var(--lime)"/><rect x="22" y="11" width="12" height="9" rx="3" fill="var(--lime)"/><rect x="2" y="30" width="3" height="5" fill="var(--leaf)"/><rect x="35" y="30" width="3" height="5" fill="var(--leaf)"/></svg>
+      <b><span lang="it">Camera 1</span><span lang="en">Bedroom 1</span></b><span lang="it">Letto matrimoniale large, aria condizionata</span><span lang="en">Large double bed, air conditioning</span></div>
+    <div class="room"><svg viewBox="0 0 40 40"><rect x="2" y="18" width="36" height="12" rx="3" fill="var(--leaf)"/><rect x="8" y="11" width="24" height="9" rx="3" fill="var(--lime)"/><rect x="2" y="30" width="3" height="5" fill="var(--leaf)"/><rect x="35" y="30" width="3" height="5" fill="var(--leaf)"/></svg>
+      <b><span lang="it">Camera 2</span><span lang="en">Bedroom 2</span></b><span lang="it">Letto matrimoniale alla francese, aria condizionata</span><span lang="en">Double bed, air conditioning</span></div>
+    <div class="room"><svg viewBox="0 0 40 40"><rect x="2" y="17" width="36" height="14" rx="5" fill="var(--leaf)"/><rect x="2" y="12" width="7" height="19" rx="3.5" fill="var(--leaf)"/><rect x="31" y="12" width="7" height="19" rx="3.5" fill="var(--leaf)"/><rect x="9" y="14" width="22" height="7" rx="3" fill="var(--lime)"/></svg>
+      <b><span lang="it">Soggiorno</span><span lang="en">Living room</span></b><span lang="it">Divano letto per altri 2 ospiti e TV</span><span lang="en">Sofa bed for 2 more guests, TV</span></div>
+    <div class="room"><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="24" rx="4" fill="var(--leaf)"/><circle cx="14" cy="20" r="5" fill="var(--lime)"/><circle cx="26" cy="20" r="5" fill="var(--lime)"/></svg>
+      <b><span lang="it">Cucina e lavanderia</span><span lang="en">Kitchen and laundry</span></b><span lang="it">Frigo, macchina da caffè, bollitore, tavolo da pranzo</span><span lang="en">Fridge, coffee machine, kettle, dining table</span></div>
+    <div class="room w"><svg viewBox="0 0 40 40"><path d="M10 6 h12 a4 4 0 0 1 4 4 v2" stroke="var(--leaf)" stroke-width="3" fill="none"/><circle cx="26" cy="15" r="5" fill="var(--leaf)"/><g fill="var(--lime)"><circle cx="22" cy="25" r="2"/><circle cx="27" cy="27" r="2"/><circle cx="32" cy="25" r="2"/><circle cx="25" cy="33" r="2"/><circle cx="30" cy="34" r="2"/></g></svg>
+      <b><span lang="it">Bagno con doccia</span><span lang="en">Bathroom with shower</span></b><span lang="it">Doccia e bidet; asciugamani e lenzuola inclusi</span><span lang="en">Shower and bidet; towels and bed linen included</span></div>
+  </div>
+</div></section>
+
+<style>
+.fot{background:var(--deep);color:#fff}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
+.fhead p{color:#c9dccb;margin:0}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,16vw,210px);gap:12px}
+.gal img,.gal .ph{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.gal>:first-child{grid-column:span 2;grid-row:span 2}
+.ph{display:flex;align-items:flex-end;padding:14px;font-weight:600;font-size:15px;color:#13261a;background:var(--c)}
+.more{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;border-radius:18px;background:var(--lime);color:#13261a;text-decoration:none;font-weight:700;font-size:18px;padding:14px}
+.more span{font-weight:500;font-size:14px}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal>:first-child{grid-row:span 1}}
+</style>
+<section class="band fot" id="foto"><div class="wrap">
+  <div class="fhead">
+    <div><h2><span lang="it">Le foto</span><span lang="en">Photos</span></h2>
+    <p lang="it">Più di 60 foto di ogni stanza, del giardino e del parcheggio.</p><p lang="en">More than 60 photos of every room, the garden and the parking.</p></div>
+    <a class="btn p" href="https://www.booking.com/hotel/it/the-ngatchou.it.html#photos" target="_blank" rel="noopener"><span lang="it">Tutte le foto su Booking</span><span lang="en">All photos on Booking</span></a>
+  </div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:24px}
+.s b{display:block;font-size:18px;margin-bottom:2px}
+.s span{font-size:15px;color:var(--mute);display:block}
+.s i{display:block;width:40px;height:6px;border-radius:3px;background:var(--leaf);margin-bottom:14px}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <h2><span lang="it">Cosa trovate</span><span lang="en">What's included</span></h2>
+  <div class="sgrid">
+    <div class="s"><i></i><b><span lang="it">Parcheggio privato</span><span lang="en">Private parking</span></b><span lang="it">Gratuito, nel cortile di casa</span><span lang="en">Free, in the courtyard</span></div>
+    <div class="s"><i></i><b><span lang="it">WiFi veloce</span><span lang="en">Fast WiFi</span></b><span lang="it">Gratuito, votato 10/10</span><span lang="en">Free, rated 10/10</span></div>
+    <div class="s"><i></i><b><span lang="it">Aria condizionata</span><span lang="en">Air conditioning</span></b><span lang="it">In tutte le stanze</span><span lang="en">In every room</span></div>
+    <div class="s"><i></i><b><span lang="it">Giardino</span><span lang="en">Garden</span></b><span lang="it">Verde privato davanti a casa</span><span lang="en">Green space right outside</span></div>
+    <div class="s"><i></i><b><span lang="it">Animali benvenuti</span><span lang="en">Pets welcome</span></b><span lang="it">Ciotole incluse, € 25 a soggiorno</span><span lang="en">Bowls provided, € 25 per stay</span></div>
+    <div class="s"><i></i><b><span lang="it">Per famiglie</span><span lang="en">Family friendly</span></b><span lang="it">Culla su richiesta, € 20</span><span lang="en">Cot on request, € 20</span></div>
+    <div class="s"><i></i><b><span lang="it">3 televisori</span><span lang="en">3 TVs</span></b><span lang="it">Soggiorno e camere</span><span lang="en">Living room and bedrooms</span></div>
+    <div class="s"><i></i><b><span lang="it">Tutto vicino</span><span lang="en">All nearby</span></b><span lang="it">Supermercato, ristoranti, bus</span><span lang="en">Supermarket, restaurants, bus</span></div>
+  </div>
+</div></section>
+
+<style>
+.ven{background:var(--mint)}
+.vg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px;align-items:center}
+.times{display:grid;gap:10px}
+.tm{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:14px 20px}
+.tm b{font-size:34px;letter-spacing:-.03em;color:var(--leaf);white-space:nowrap}
+.tm small{font-size:16px;font-weight:600;color:var(--mute)}
+.tm span{font-weight:500}
+.tm.hi{background:var(--deep);color:#fff}
+.tm.hi b{color:var(--lime)}
+@media(max-width:860px){.vg{grid-template-columns:1fr}}
+</style>
+<section class="band ven" id="venezia"><div class="wrap vg">
+  <div>
+    <h2><span lang="it">Venezia, senza valigie sui ponti</span><span lang="en">Venice, without suitcases on bridges</span></h2>
+    <p lang="it">Lasciate l'auto nel cortile e prendete l'autobus per Piazzale Roma: la fermata è vicino a casa.</p>
+    <p lang="en">Leave the car in the courtyard and take the bus to Piazzale Roma from the stop near the house.</p>
+    <p style="margin-top:20px"><b>Via Pastrengo, 12 · 30174 Mestre (VE)</b><br><a href="https://www.google.com/maps/search/?api=1&query=Via+Pastrengo+12+30174+Mestre" target="_blank" rel="noopener"><span lang="it">Apri in Google Maps</span><span lang="en">Open in Google Maps</span></a></p>
+  </div>
+  <div class="times">
+    <div class="tm hi"><b>20<small>min</small></b><span lang="it">Venezia centro storico, in autobus</span><span lang="en">Venice historic centre, by bus</span></div>
+    <div class="tm"><b>7<small>min</small></b><span lang="it">Stazione di Mestre, in auto</span><span lang="en">Mestre station, by car</span></div>
+    <div class="tm"><b>15<small>min</small></b><span lang="it">Venezia e aeroporto Marco Polo, in auto</span><span lang="en">Venice and Marco Polo airport, by car</span></div>
+    <div class="tm"><b>25<small>min</small></b><span lang="it">Aeroporto di Treviso, in auto</span><span lang="en">Treviso airport, by car</span></div>
+    <div class="tm"><b>15<small>min</small></b><span lang="it">Centro di Mestre, a piedi</span><span lang="en">Mestre centre, on foot</span></div>
+  </div>
+</div></section>
+
+<style>
+.rg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px}
+.big{font-size:clamp(80px,11vw,132px);font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--leaf);margin:8px 0 10px}
+.bars{display:grid;gap:10px;margin-top:20px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:8px;border-radius:4px;background:var(--mint);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--leaf);border-radius:4px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.q{margin:0;border-radius:22px;padding:22px;background:var(--mint)}
+.q:nth-child(2),.q:nth-child(3){background:var(--deep);color:#fff}
+.q p{font-size:19px;line-height:1.35;font-weight:500;margin-bottom:12px}
+.q cite{font-style:normal;font-size:14px;opacity:.75}
+@media(max-width:860px){.rg{grid-template-columns:1fr}}
+@media(max-width:520px){.quotes{grid-template-columns:1fr}.bar{grid-template-columns:7.2em minmax(0,1fr) 2.4em}}
+</style>
+<section class="band" id="recensioni"><div class="wrap rg">
+  <div>
+    <h2><span lang="it">Cosa dicono gli ospiti</span><span lang="en">What guests say</span></h2>
+    <div class="big">8,2</div>
+    <p class="small"><span lang="it">Media di 83 recensioni su Booking.com</span><span lang="en">Average of 83 reviews on Booking.com</span></p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="quotes">
+    <figure class="q"><p>“Really big and spacious apartment with complete kitchen appliances.”</p><cite>Dejan, Serbia</cite></figure>
+    <figure class="q"><p>“Large space. 2 comfortable separated rooms. Parking space private.”</p><cite>Joao, Brasile</cite></figure>
+    <figure class="q"><p>“Dog was allowed also to stay, there was no any issue.”</p><cite>Tamás, Ungheria</cite></figure>
+    <figure class="q"><p>“Una bella casa per famiglie che vengono a Venezia per vacanza.”</p><cite>Karimi, Italia</cite></figure>
+    <p class="small" style="grid-column:1/-1;margin:0"><span lang="it">Estratti di recensioni pubblicate su Booking.com.</span><span lang="en">Excerpts from reviews published on Booking.com.</span></p>
+  </div>
+</div></section>
+
+<style>
+.info{background:var(--mint)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.r{background:var(--bg);border-radius:18px;padding:18px 20px}
+.r span{font-size:15px;color:var(--mute);display:block}
+.r b{display:block;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:760px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.r b{font-size:22px}}
+</style>
+<section class="band info" id="info"><div class="wrap">
+  <h2><span lang="it">Da sapere</span><span lang="en">Good to know</span></h2>
+  <div class="rules">
+    <div class="r"><span>Check-in</span><b>16:00–22:00</b><span lang="it">Comunicate l'orario di arrivo</span><span lang="en">Tell us your arrival time</span></div>
+    <div class="r"><span>Check-out</span><b>06:00–10:00</b></div>
+    <div class="r"><span lang="it">Ore di silenzio</span><span lang="en">Quiet hours</span><b>13:00–15:00</b></div>
+    <div class="r"><span lang="it">Animali</span><span lang="en">Pets</span><b>€ 25</b><span lang="it">a soggiorno</span><span lang="en">per stay</span></div>
+    <div class="r"><span lang="it">Culla 0–3 anni</span><span lang="en">Cot 0–3 years</span><b>€ 20</b><span lang="it">a soggiorno</span><span lang="en">per stay</span></div>
+    <div class="r"><span lang="it">Non fumatori</span><span lang="en">Non-smoking</span><b lang="it">No feste</b><b lang="en">No parties</b></div>
+  </div>
+  <p class="small" style="margin-top:16px"><span lang="it">Eventuali danni possono essere addebitati fino a € 200. CIN:</span><span lang="en">Damage may be charged up to € 200. CIN:</span> IT027042C2PRCB2B75</p>
+</div></section>
+
+<style>
+.book{background:var(--deep);color:#fff}
+.bookg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.book p{color:#c9dccb}
+.chan{display:grid;gap:10px;margin-top:20px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.07);border-radius:18px;padding:14px 16px 14px 20px}
+.ch b{font-size:18px}
+.ch .tag{font-size:14px;color:#c9dccb;display:block}
+.book .btn.s{color:#fff}
+form{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Outfit,sans-serif;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.chk{display:flex;gap:10px;align-items:center}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--leaf)}
+#out{white-space:pre-wrap;background:var(--mint);border-radius:12px;padding:12px 14px;font:15px/1.5 Outfit,sans-serif;margin:0}
+#sum{font-weight:600;color:var(--leaf)}
+@media(max-width:860px){.bookg{grid-template-columns:1fr}}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="prenota"><div class="wrap bookg">
+  <div>
+    <h2><span lang="it">Prenotate il vostro soggiorno</span><span lang="en">Book your stay</span></h2>
+    <p lang="it">Scegliete la piattaforma che preferite, oppure scriveteci per date, domande o soggiorni lunghi.</p>
+    <p lang="en">Pick the platform you prefer, or write to us about dates, questions or longer stays.</p>
+    <div class="chan">
+      <div class="ch"><div><b>Booking.com</b><span class="tag">8,2 · 83 <span lang="it">recensioni</span><span lang="en">reviews</span></span></div><a class="btn p" href="https://www.booking.com/hotel/it/the-ngatchou.it.html" target="_blank" rel="noopener"><span lang="it">Prenota</span><span lang="en">Book</span></a></div>
+      <div class="ch"><div><b>Airbnb</b><span class="tag"><span lang="it">Annuncio in arrivo</span><span lang="en">Listing coming soon</span></span></div><span class="btn s" aria-disabled="true"><span lang="it">Presto online</span><span lang="en">Coming soon</span></span></div>
+      <div class="ch"><div><b><span lang="it">Contatto diretto</span><span lang="en">Direct contact</span></b><span class="tag">WhatsApp +39 333 000 0000 · info@thengatchou.it</span></div></div>
+    </div>
+    <p class="small" style="color:#c9dccb;margin-top:12px">Numero, email e link Airbnb sono di esempio: da sostituire con i contatti reali.</p>
+  </div>
+  <form id="f">
+    <h3><span lang="it">Richiesta di disponibilità</span><span lang="en">Availability request</span></h3>
+    <div class="row">
+      <label for="ci">Check-in<input type="date" id="ci" required></label>
+      <label for="co">Check-out<input type="date" id="co" required></label>
+    </div>
+    <div class="row">
+      <label for="ad"><span lang="it">Adulti</span><span lang="en">Adults</span><select id="ad"></select></label>
+      <label for="ki"><span lang="it">Bambini</span><span lang="en">Children</span><select id="ki"></select></label>
+    </div>
+    <label class="chk" for="pet"><input type="checkbox" id="pet"><span lang="it">Viaggio con un animale</span><span lang="en">Travelling with a pet</span></label>
+    <label for="nm"><span lang="it">Nome</span><span lang="en">Name</span><input id="nm" autocomplete="name"></label>
+    <label for="ms"><span lang="it">Messaggio</span><span lang="en">Message</span><textarea id="ms" rows="3"></textarea></label>
+    <div id="sum" aria-live="polite"></div>
+    <pre id="out"></pre>
+    <button class="btn d" type="submit" id="cp"><span lang="it">Copia il messaggio</span><span lang="en">Copy message</span></button>
+    <p class="small" style="margin:0"><span lang="it">Incollatelo su WhatsApp o in una email.</span><span lang="en">Paste it into WhatsApp or an email.</span></p>
+  </form>
+</div></section>
+
+<style>
+footer{padding:36px max(5vw,16px);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+footer svg{width:56px;height:70px;color:var(--ink)}
+footer .end{margin-left:auto}
+</style>
+<footer><div class="wrap">
+  <svg><use href="#logo"/></svg>
+  <div><b style="color:var(--ink)">The Ngatchou</b><br>Via Pastrengo, 12 · 30174 Mestre (VE)</div>
+  <div>CIN IT027042C2PRCB2B75</div>
+  <a class="end" href="#top"><span lang="it">Torna su</span><span lang="en">Back to top</span></a>
+</div></footer>
+
+<script>
+{
+/* Foto: mettete i file nella cartella foto/ e scrivete qui i nomi, es. ["foto/giardino.jpg", ...].
+   Finché la lista è vuota la galleria non compare e resta solo il pulsante per Booking. */
+const PHOTOS=[];
+const $=id=>document.getElementById(id);
+const sc=document.querySelector('.panel svg.sc'),pn=document.querySelector('.panel');
+const fit=()=>sc.setAttribute('viewBox',pn.clientWidth<700?'600 0 640 520':'0 0 1400 520');
+const pro=new ResizeObserver(fit);pro.observe(pn);
+const gal=$('gal');
+const more='<a class="more" href="https://www.booking.com/hotel/it/the-ngatchou.it.html#photos" target="_blank" rel="noopener">+60 foto<span>Booking.com</span></a>';
+if(PHOTOS.length)gal.innerHTML=PHOTOS.slice(0,4).map((s,i)=>`<img src="${encodeURI(s)}" alt="The Ngatchou, foto ${i+1}" loading="lazy">`).join('')+more;
+else{gal.remove();document.querySelector('.fhead').style.marginBottom='0'}
+
+const cats=[["Staff","Staff",8.8],["Servizi","Facilities",8.5],["Pulizia","Cleanliness",8.5],["Comfort","Comfort",8.6],["Qualità-prezzo","Value",8.6],["Posizione","Location",8.2],["WiFi","WiFi",10]];
+$('bars').innerHTML=cats.map(c=>`<div class="bar"><span><span lang="it">${c[0]}</span><span lang="en">${c[1]}</span></span><div class="t"><i style="width:${c[2]*10}%"></i></div><b>${String(c[2]).replace('.',',')}</b></div>`).join('');
+
+const root=document.documentElement,bi=$('l-it'),be=$('l-en');
+const setL=l=>{root.dataset.lang=l;root.lang=l;bi.setAttribute('aria-pressed',l==='it');be.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('ng-lang',l)}catch(e){}upd()};
+bi.onclick=()=>setL('it');be.onclick=()=>setL('en');
+
+$('ad').innerHTML=[1,2,3,4,5,6].map(n=>`<option${n===2?' selected':''}>${n}</option>`).join('');
+$('ki').innerHTML=[0,1,2,3,4].map(n=>`<option>${n}</option>`).join('');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t=new Date();$('ci').min=ymd(t);$('co').min=ymd(t);
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>s?parse(s).toLocaleDateString(root.dataset.lang==='en'?'en-GB':'it-IT',{day:'numeric',month:'long',year:'numeric'}):'…';
+function upd(){
+  const en=root.dataset.lang==='en',ci=$('ci').value,co=$('co').value,a=+$('ad').value,k=+$('ki').value;
+  let n=0;if(ci&&co)n=Math.round((parse(co)-parse(ci))/864e5);
+  const tot=a+k,sum=$('sum');
+  if(ci&&co&&n<1)sum.textContent=en?'Check-out must be after check-in.':'Il check-out deve essere dopo il check-in.';
+  else if(tot>6)sum.textContent=en?'The house sleeps up to 6 guests.':'La casa ospita al massimo 6 persone.';
+  else sum.textContent=n?(en?`${n} night${n>1?'s':''}, ${tot} guest${tot>1?'s':''}`:`${n} nott${n>1?'i':'e'}, ${tot} ospit${tot>1?'i':'e'}`):'';
+  const nm=$('nm').value.trim(),ms=$('ms').value.trim();
+  $('out').textContent=en
+    ?`Hello, I'd like to stay at The Ngatchou from ${fmt(ci)} to ${fmt(co)} with ${a} adult${a>1?'s':''}${k?` and ${k} child${k>1?'ren':''}`:''}${$('pet').checked?' and a pet':''}. Is it available?${ms?'\n'+ms:''}${nm?'\nThanks, '+nm:''}`
+    :`Buongiorno, vorrei soggiornare a The Ngatchou dal ${fmt(ci)} al ${fmt(co)} con ${a} adult${a>1?'i':'o'}${k?` e ${k} bambin${k>1?'i':'o'}`:''}${$('pet').checked?' e un animale':''}. È disponibile?${ms?'\n'+ms:''}${nm?'\nGrazie, '+nm:''}`;
+}
+['ci','co','ad','ki','pet','nm','ms'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='ci'&&$('ci').value)$('co').min=$('ci').value;upd()}));
+$('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('cp'),en=root.dataset.lang==='en';
+  try{await navigator.clipboard.writeText($('out').textContent);b.textContent=en?'Copied':'Copiato'}catch(err){b.textContent=en?'Select the text above to copy':'Seleziona il testo sopra per copiarlo'}
+  setTimeout(()=>{b.innerHTML='<span lang="it">Copia il messaggio</span><span lang="en">Copy message</span>'},2500)});
+let saved='it';try{saved=localStorage.getItem('ng-lang')||(navigator.language||'it').slice(0,2)}catch(e){}
+setL(saved==='it'?'it':'en');
+}
+</script>
+</body>
+</html>
